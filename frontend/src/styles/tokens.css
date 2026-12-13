@@ -1,0 +1,41 @@
+:root {
+  --bg-canvas: #050a14;
+  --bg-surface: #0b1324;
+  --bg-elevated: #111d35;
+  --bg-hover: #172744;
+  --border-subtle: rgba(56, 189, 248, 0.14);
+  --border-strong: rgba(34, 211, 238, 0.28);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+
+  --sev-critical: #ef4444;
+  --sev-critical-bg: rgba(239, 68, 68, 0.14);
+  --sev-high: #f97316;
+  --sev-high-bg: rgba(249, 115, 22, 0.14);
+  --sev-medium: #eab308;
+  --sev-medium-bg: rgba(234, 179, 8, 0.14);
+  --sev-low: #38bdf8;
+  --sev-low-bg: rgba(56, 189, 248, 0.14);
+
+  --status-ok: #10b981;
+  --status-ok-bg: rgba(16, 185, 129, 0.14);
+  --status-dispatch: #6366f1;
+  --status-dispatch-bg: rgba(99, 102, 241, 0.16);
+  --status-offline: #64748b;
+  --status-offline-bg: rgba(100, 116, 139, 0.18);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+}

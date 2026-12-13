@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RESQSYNC System Architecture</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body {
+    margin: 0; width: 1520px; height: 920px;
+    background: radial-gradient(circle at 18% 15%, #0f2544 0%, #050a14 75%);
+    color: #f8fafc; padding: 26px 32px;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid rgba(56,189,248,0.28); padding-bottom: 10px; margin-bottom: 16px; }
+  .title { font-size: 25px; font-weight: 800; margin: 0; letter-spacing: 0.02em; }
+  .sub { font-size: 13px; color: #94a3b8; margin: 4px 0 0; }
+  .badge { font-size: 11px; font-weight: 700; color: #22d3ee; background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.4); padding: 5px 10px; border-radius: 999px; }
+
+  .roles-strip {
+    background: rgba(11,19,36,0.92); border: 1.5px solid rgba(59,130,246,0.35); border-radius: 12px;
+    padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .roles-label { font-size: 11.5px; font-weight: 800; color: #38bdf8; letter-spacing: 0.08em; text-transform: uppercase; min-width: 125px; }
+  .role-pill { background: rgba(15,29,54,0.95); border: 1px solid rgba(56,189,248,0.35); border-radius: 8px; padding: 6px 12px; font-size: 11.5px; color: #e2e8f0; flex: 1; text-align: center; }
+  .role-pill strong { display: block; color: #22d3ee; font-size: 12px; }
+
+  .down-arrow { text-align: center; font-size: 16px; color: #22d3ee; font-weight: 800; line-height: 22px; margin: 2px 0; }
+
+  .main-grid { display: grid; grid-template-columns: 350px 110px 560px 110px 320px; align-items: stretch; height: 675px; }
+  .tier {
+    background: rgba(11,19,36,0.92); border: 1.5px solid rgba(56,189,248,0.32); border-radius: 14px;
+    padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .tier-title { font-size: 12px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #22d3ee; border-bottom: 1px solid rgba(148,163,184,0.2); padding-bottom: 6px; }
+
+  .box { background: rgba(15,29,54,0.92); border: 1px solid rgba(59,130,246,0.32); border-radius: 9px; padding: 9px 11px; }
+  .box h4 { margin: 0 0 3px; font-size: 12.5px; color: #f1f5f9; }
+  .box p { margin: 0; font-size: 11px; color: #94a3b8; line-height: 1.38; }
+
+  .mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
+  .mod { background: rgba(15,29,54,0.94); border: 1px solid rgba(34,211,238,0.26); border-radius: 8px; padding: 8px 10px; }
+  .mod h5 { margin: 0 0 2px; font-size: 11.5px; color: #67e8f9; }
+  .mod p { margin: 0; font-size: 10.5px; color: #cbd5e1; line-height: 1.32; }
+
+  .bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 4px; }
+  .bridge-pill {
+    width: 102px; text-align: center; padding: 8px 6px; border-radius: 9px;
+    background: rgba(6,182,212,0.14); border: 1px solid rgba(34,211,238,0.48);
+    color: #67e8f9; font-size: 10.5px; font-weight: 700; line-height: 1.35;
+  }
+  .bridge-arrow { font-size: 20px; color: #22d3ee; font-weight: 800; }
+  .em { color: #6ee7b7; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1 class="title">RESQSYNC — Verified System Architecture</h1>
+      <p class="sub">Emergency Response &amp; Rescue Resource Coordination Platform • React 18 + Vite + Leaflet  ⇄  Python Flask + SSE  ⇄  SQLite</p>
+    </div>
+    <span class="badge">Human-in-the-Loop • OpenStreetMap (No Paid Keys)</span>
+  </div>
+
+  <div class="roles-strip">
+    <div class="roles-label">1. User Roles (RBAC)</div>
+    <div class="role-pill"><strong>Admin</strong>Full Users, Orgs &amp; Ops</div>
+    <div class="role-pill"><strong>Dispatcher / Coordinator</strong>Triage, Match, Allocate, Dispatch</div>
+    <div class="role-pill"><strong>Org / Resource Manager</strong>Resources, Teams, Shelters</div>
+    <div class="role-pill"><strong>Responder</strong>Unit, Dispatch &amp; Shelter Updates</div>
+    <div class="role-pill"><strong>Viewer / Citizen</strong>Read-Only + Intake Report</div>
+  </div>
+
+  <div class="down-arrow">⬇  ProtectedRoute &amp; Role-Gated Controls  ⬇</div>
+
+  <div class="main-grid">
+    <div class="tier">
+      <div class="tier-title">2. React + Vite Frontend SPA</div>
+      <div class="box">
+        <h4>3. Pages &amp; Components (React Router v7)</h4>
+        <p>Landing, Login/Register, Operations Dashboard, Incidents, Responder Units, Safe Shelters, Resources, Resource Match, Rescue Teams, Command Map, Analytics &amp; Logs.</p>
+      </div>
+      <div class="box">
+        <h4>Authentication &amp; Live Contexts</h4>
+        <p><strong>AuthContext</strong>: Bearer JWT (`resqsync_token`) + `canDispatch` / `canOperate`.<br/><strong>LiveSyncContext</strong>: Auto-refresh SSE subscriptions + toasts.</p>
+      </div>
+      <div class="box">
+        <h4>16. Interactive Map (OpenStreetMap)</h4>
+        <p><strong>TacticalMap.jsx</strong> &amp; <strong>MapPreviewCard.jsx</strong>: Leaflet + OpenStreetMap tiles (`22.9734, 78.6569`), HTML-escaped unit tags, category/shelter/resource markers &amp; situational dispatch vectors.</p>
+      </div>
+      <div class="box">
+        <h4>4. API Client Layer (`frontend/src/api/`)</h4>
+        <p>`client.js` (`VITE_API_BASE_URL` / `/api`) + domain wrappers (`authApi`, `incidentsApi`, `resourcesApi`, `teamsApi`, `unitsApi`, `dispatchesApi`, `sheltersApi`).</p>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <div class="bridge-pill">REST API<br/>HTTP JSON<br/>+ Bearer JWT</div>
+      <div class="bridge-arrow">⇄</div>
+      <div class="bridge-pill">17. Live Sync<br/>SSE Stream<br/>/api/stream</div>
+      <div class="bridge-arrow">←</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-title">5. Python Flask Backend (15 Modular Blueprints)</div>
+      <div class="box">
+        <h4>8. Authentication, Authorization &amp; Hardening (`middleware/auth.py`, `app.py`)</h4>
+        <p>Werkzeug salted password hashes • HS256 JWT (`sub`, `exp`, `jti`) + logout token revocation • Login rate limiting (`429`) • `@role_required` &amp; `security_headers` • Optional production static serving (`frontend/dist`).</p>
+      </div>
+      <div class="mod-grid">
+        <div class="mod">
+          <h5>9. Incident Management</h5>
+          <p>`/api/incidents` &amp; `/api/incident-needs` CRUD, filters, verification &amp; logs.</p>
+        </div>
+        <div class="mod">
+          <h5>10. Responder Units</h5>
+          <p>`/api/units` fleet CRUD, unique callsigns, GPS &amp; status updates.</p>
+        </div>
+        <div class="mod">
+          <h5>11. Safe Shelters</h5>
+          <p>`/api/shelters` CRUD, occupied &le; total guard &amp; `open`/`full`/`closed` sync.</p>
+        </div>
+        <div class="mod">
+          <h5>12. Resource &amp; Team Mgmt</h5>
+          <p>`/api/resources` &amp; `/api/teams` inventory, availability &amp; search.</p>
+        </div>
+        <div class="mod">
+          <h5>13. Smart Resource Matching</h5>
+          <p>`matching_service.py`: 6-rule 100-pt advisory scorer + `No Match Available`.</p>
+        </div>
+        <div class="mod">
+          <h5>14. Dynamic Reallocation</h5>
+          <p>`/api/allocations` stock deduction, double-alloc (`409`) guard &amp; `/reallocate`.</p>
+        </div>
+        <div class="mod">
+          <h5>15. Dispatch Management</h5>
+          <p>`/api/dispatches` + `dispatch_service.py` Haversine ETA &amp; lifecycle.</p>
+        </div>
+        <div class="mod">
+          <h5>18. Analytics &amp; Audit Logs</h5>
+          <p>`/api/analytics/summary`, `/api/activity-logs` &amp; SSE `EventBus` queues.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <div class="bridge-pill">Parameterized<br/>SQL Queries</div>
+      <div class="bridge-arrow">⇄</div>
+      <div class="bridge-pill">PRAGMA<br/>foreign_keys<br/>= ON</div>
+      <div class="bridge-arrow">⇄</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-title">7. SQLite Persistence (`resqsync.db`)</div>
+      <div class="box">
+        <h4>Identity &amp; Security</h4>
+        <p><span class="em">users</span> • <span class="em">organizations</span> • <span class="em">revoked_tokens</span></p>
+      </div>
+      <div class="box">
+        <h4>Incidents &amp; Needs</h4>
+        <p><span class="em">incidents</span> • <span class="em">incident_needs</span> • <span class="em">incident_logs</span></p>
+      </div>
+      <div class="box">
+        <h4>Resources &amp; Reallocation</h4>
+        <p><span class="em">resources</span> • <span class="em">rescue_teams</span> • <span class="em">allocations</span> • <span class="em">coordinator_decisions</span></p>
+      </div>
+      <div class="box">
+        <h4>Fleet, Shelters &amp; Audit</h4>
+        <p><span class="em">responder_units</span> • <span class="em">dispatches</span> • <span class="em">shelters</span> • <span class="em">activity_logs</span></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

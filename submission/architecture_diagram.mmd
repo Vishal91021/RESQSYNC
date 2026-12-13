@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph ROLES["1. User Roles (users & RBAC)"]
+        R1["Admin (admin)"]
+        R2["Dispatcher / Coordinator"]
+        R3["Org / Resource Manager"]
+        R4["Responder"]
+        R5["Viewer / Citizen (Read-Only + Intake)"]
+    end
+
+    subgraph FE["2. React 18 + Vite Frontend SPA (ProtectedRoute + Contexts)"]
+        FE_AUTH["AuthContext (JWT resqsync_token) & LiveSyncContext (EventSource)"]
+        FE_PAGES["3. Pages & Components:\nLanding, Login/Register, Dashboard, Incidents, Units, Shelters,\nResources, Resource Match, Rescue Teams, Command Map, Analytics & Logs"]
+        FE_MAP["16. Interactive Map (TacticalMap & MapPreviewCard)\nLeaflet + OpenStreetMap Tiles (India Center 22.9734, 78.6569)"]
+    end
+
+    subgraph API_LAYER["4. API Communication Layer (frontend/src/api/)"]
+        API_REST["REST JSON + Authorization: Bearer <JWT>\n(/api/* via Vite proxy or Flask static SPA)"]
+        API_SSE["17. Live Synchronization Stream\nGET /api/stream (Server-Sent Events)"]
+    end
+
+    subgraph BE["5. Python Flask Backend (create_app Factory + 15 Blueprints)"]
+        BE_SEC["8. Auth, JWT jti Revocation, Login Rate Limit, Security Headers & @role_required RBAC"]
+        subgraph MODULES["6. Backend API Routes & Domain Services"]
+            M_INC["9. Incident Management (/api/incidents, /api/incident-needs)"]
+            M_UNIT["10. Responder Units (/api/units)"]
+            M_SH["11. Safe Shelters (/api/shelters)"]
+            M_RES["12. Resources & Teams (/api/resources, /api/teams)"]
+            M_MATCH["13. Smart Matching Engine (6-Rule 100-Pt Scoring)"]
+            M_REALLOC["14. Dynamic Reallocation (/api/allocations, /decisions)"]
+            M_DISP["15. Dispatch Service (/api/dispatches + Haversine ETA)"]
+            M_ANA["18. Analytics & Audit Logs (/api/analytics/summary, /api/activity-logs)"]
+            M_BUS["EventBus Thread-Safe Queue Broadcaster"]
+        end
+    end
+
+    subgraph DB["7. SQLite Database Layer (backend/instance/resqsync.db • PRAGMA foreign_keys=ON)"]
+        T1["Identity: users, organizations, revoked_tokens"]
+        T2["Operations: incidents, incident_needs, incident_logs"]
+        T3["Fleet & Shelters: responder_units, dispatches, shelters"]
+        T4["Supply & Reallocation: resources, rescue_teams, allocations, coordinator_decisions"]
+        T5["Audit: activity_logs"]
+    end
+
+    ROLES --> FE
+    FE_PAGES --> API_REST
+    FE_MAP --> API_REST
+    API_SSE --> FE_AUTH
+    API_REST --> BE_SEC --> MODULES
+    M_INC & M_UNIT & M_SH & M_RES & M_REALLOC & M_DISP --> M_BUS --> API_SSE
+    MODULES --> DB
