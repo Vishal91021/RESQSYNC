@@ -134,7 +134,8 @@ def create_app(config_object=Config) -> Flask:
     return app
 
 
+application = create_app()
+
 if __name__ == "__main__":
-    application = create_app()
     debug_enabled = os.environ.get("RESQSYNC_DEBUG", "false").lower() == "true"
     application.run(host="127.0.0.1", port=5000, debug=debug_enabled, threaded=True)
