@@ -95,7 +95,7 @@ def create_unit():
     return jsonify({"unit": payload}), 201
 
 
-@units_bp.patch("/<int:unit_id>")
+@units_bp.route("/<int:unit_id>", methods=["PUT", "PATCH"])
 @role_required("admin", "dispatcher", "responder", "Coordinator", "Organization / Resource Manager")
 def update_unit(unit_id: int):
     db = get_db()

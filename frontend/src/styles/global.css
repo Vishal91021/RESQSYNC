@@ -353,7 +353,7 @@ textarea {
 .toast-stack {
   position: fixed;
   right: 18px;
-  bottom: 18px;
+  bottom: 78px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -615,5 +615,379 @@ textarea {
   }
   .kpi-strip {
     grid-template-columns: 1fr;
+  }
+}
+
+/* RESQSYNC Vapi Voice & Chat Assistant Widget (Dark Theme) */
+.vapi-widget-root {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 2400;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.vapi-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  background: linear-gradient(135deg, rgba(15, 28, 54, 0.96), rgba(9, 17, 34, 0.98));
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.62), 0 0 22px rgba(6, 182, 212, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vapi-launcher:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 16px 34px rgba(2, 6, 23, 0.72), 0 0 26px rgba(34, 211, 238, 0.34);
+}
+
+.vapi-launcher.live {
+  background: linear-gradient(135deg, #1d4ed8, #0891b2);
+  border-color: rgba(103, 232, 249, 0.75);
+}
+
+.vapi-launcher-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
+  color: #fff;
+}
+
+.vapi-panel {
+  width: 360px;
+  max-width: calc(100vw - 28px);
+  height: 470px;
+  max-height: calc(100vh - 104px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(10, 18, 35, 0.97), rgba(5, 10, 20, 0.98));
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 24px 56px rgba(2, 6, 23, 0.78), 0 0 32px rgba(37, 99, 235, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.vapi-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  background: rgba(17, 29, 53, 0.85);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vapi-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vapi-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1e3a8a, #0e7490);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.vapi-avatar.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
+  color: #fff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+}
+
+.vapi-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.vapi-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.vapi-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.vapi-status-dot.connecting {
+  background: #f59e0b;
+}
+
+.vapi-status-dot.active {
+  background: var(--status-ok);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+
+.vapi-icon-btn {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vapi-icon-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.vapi-voice-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(11, 19, 36, 0.8);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vapi-call-btn,
+.vapi-mute-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.vapi-call-btn.start {
+  background: linear-gradient(135deg, var(--accent-primary), #0891b2);
+  color: #fff;
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.vapi-call-btn.end {
+  background: var(--sev-critical-bg);
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.vapi-mute-btn {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.vapi-mute-btn.muted {
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.vapi-call-btn:disabled,
+.vapi-mute-btn:disabled,
+.vapi-send-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.vapi-meter {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 56px;
+}
+
+.vapi-meter-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.vapi-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+  transition: width 0.1s linear;
+}
+
+.vapi-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 12px;
+  background: var(--sev-critical-bg);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.vapi-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vapi-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  gap: 3px;
+}
+
+.vapi-msg.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.vapi-msg.assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.vapi-msg.partial {
+  opacity: 0.78;
+}
+
+.vapi-msg-sender {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vapi-msg-bubble {
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  word-break: break-word;
+}
+
+.vapi-msg.assistant .vapi-msg-bubble {
+  background: rgba(17, 29, 53, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-top-left-radius: 4px;
+}
+
+.vapi-msg.user .vapi-msg-bubble {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(8, 145, 178, 0.85));
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+.vapi-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.vapi-prompt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #bae6fd;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  cursor: pointer;
+}
+
+.vapi-prompt-chip:hover {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: var(--accent-cyan);
+}
+
+.vapi-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(9, 16, 30, 0.95);
+}
+
+.vapi-text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(17, 29, 53, 0.9);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.vapi-text-input:focus {
+  border-color: var(--accent-cyan);
+}
+
+.vapi-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: linear-gradient(135deg, var(--accent-primary), #0891b2);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .vapi-widget-root {
+    right: 12px;
+    bottom: 64px;
+  }
+  .toast-stack {
+    bottom: 124px;
+    right: 12px;
+  }
+  .vapi-panel {
+    width: calc(100vw - 24px);
+    height: 410px;
+    max-height: calc(100vh - 135px);
   }
 }

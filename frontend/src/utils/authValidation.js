@@ -81,3 +81,63 @@ export function validateRegisterForm({ name, email, password, confirmPassword, r
     errors,
   };
 }
+
+export function validateForgotPasswordForm({ email }) {
+  const errors = {};
+  const trimmedEmail = (email || '').trim();
+
+  if (!trimmedEmail) {
+    errors.email = 'Registered email address is required.';
+  } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+
+export function validateOtpForm({ email, otp }) {
+  const errors = {};
+  const trimmedEmail = (email || '').trim();
+  const trimmedOtp = (otp || '').trim();
+
+  if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
+    errors.email = 'Please enter a valid registered email address.';
+  }
+
+  if (!trimmedOtp) {
+    errors.otp = '6-digit OTP is required.';
+  } else if (!/^\d{6}$/.test(trimmedOtp)) {
+    errors.otp = 'Enter the exact 6-digit numeric OTP.';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+
+export function validateResetPasswordForm({ password, confirmPassword }) {
+  const errors = {};
+
+  if (!password) {
+    errors.password = 'New password is required.';
+  } else if (password.length < 8) {
+    errors.password = 'Password must be at least 8 characters.';
+  } else if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+    errors.password = 'Include at least one letter and one number.';
+  }
+
+  if (!confirmPassword) {
+    errors.confirmPassword = 'Please confirm your new password.';
+  } else if (confirmPassword !== password) {
+    errors.confirmPassword = 'Passwords do not match.';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+  };
+}

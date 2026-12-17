@@ -183,6 +183,10 @@ def _migrate_teams_and_users(conn: sqlite3.Connection) -> None:
         )
         conn.execute("PRAGMA foreign_keys = ON;")
 
+    updated_user_cols = {row["name"] for row in conn.execute("PRAGMA table_info(users)").fetchall()}
+    if "token_version" not in updated_user_cols:
+        conn.execute("ALTER TABLE users ADD COLUMN token_version INTEGER NOT NULL DEFAULT 1;")
+
 
 def init_db(db_path: str) -> None:
     """Initialize database schema idempotently and migrate legacy columns if present."""

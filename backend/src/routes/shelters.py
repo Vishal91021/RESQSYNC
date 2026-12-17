@@ -80,7 +80,7 @@ def create_shelter():
     return jsonify({"shelter": payload}), 201
 
 
-@shelters_bp.patch("/<int:shelter_id>")
+@shelters_bp.route("/<int:shelter_id>", methods=["PUT", "PATCH"])
 @role_required("admin", "dispatcher", "responder", "Coordinator", "Organization / Resource Manager")
 def update_shelter(shelter_id: int):
     db = get_db()

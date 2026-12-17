@@ -10,14 +10,18 @@ import { AnalyticsPage } from './pages/AnalyticsPage';
 import { CommandCenterPage } from './pages/CommandCenterPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { IncidentsPage } from './pages/IncidentsPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { MatchingPage } from './pages/MatchingPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { SheltersPage } from './pages/SheltersPage';
 import { TeamsPage } from './pages/TeamsPage';
 import { UnitsPage } from './pages/UnitsPage';
+import { VerifyResetOtpPage } from './pages/VerifyResetOtpPage';
+import { VoiceAssistantWidget } from './components/voice/VoiceAssistantWidget';
 
 function AppShell() {
   const navigate = useNavigate();
@@ -123,6 +127,9 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/verify-reset-otp" element={<VerifyResetOtpPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route
               path="/*"
               element={
@@ -132,6 +139,7 @@ export default function App() {
               }
             />
           </Routes>
+          <VoiceAssistantWidget />
         </LiveSyncProvider>
       </AuthProvider>
     </BrowserRouter>

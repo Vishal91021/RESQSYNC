@@ -16,4 +16,24 @@ export const authApi = {
       method: 'POST',
     }),
   me: () => apiRequest('/auth/me'),
+  forgotPassword: (data) =>
+    apiRequest('/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+  resendResetOtp: (data) =>
+    apiRequest('/auth/resend-reset-otp', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+  verifyResetOtp: (data) =>
+    apiRequest('/auth/verify-reset-otp', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+  resetPassword: (data) =>
+    apiRequest('/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
 };

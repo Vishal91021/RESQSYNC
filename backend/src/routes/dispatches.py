@@ -46,7 +46,7 @@ def create_dispatch():
     return jsonify({"dispatch": dispatch}), status_code
 
 
-@dispatches_bp.patch("/<int:dispatch_id>")
+@dispatches_bp.route("/<int:dispatch_id>", methods=["PUT", "PATCH"])
 @role_required("admin", "dispatcher", "responder", "Coordinator")
 def update_dispatch(dispatch_id: int):
     data = get_json_object()

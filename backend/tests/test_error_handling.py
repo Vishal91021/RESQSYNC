@@ -48,3 +48,26 @@ def test_malformed_and_wrong_type_inputs_return_400_not_500(client):
     for resp in cases:
         assert resp.status_code == 400, f"Expected 400, got {resp.status_code} ({resp.get_data(as_text=True)})"
         assert "error" in resp.get_json()
+
+
+def test_routing_trailing_slashes_update_methods_and_404_vs_405(client):
+    admin_token = login_as(client, "admin@resqsync.org")
+    hdr = {"Authorization": f"Bearer {admin_token}"}
+
+    # Trailing slashes on API endpoints must route cleanly instead of 405
+    assert client.post("/api/auth/login/", json={"email": "dispatcher@resqsync.org", "password": "resqsync123"}).status_code == 200
+    assert client.post("/api/auth/forgot-password/", json={"email": "dispatcher@resqsync.org"}).status_code == 200
+
+    # Unknown API endpoints under any HTTP verb must return 404, not 405 from SPA fallback
+    unknown_post = client.post("/api/nonexistent-endpoint", json={})
+    assert unknown_post.status_code == 404
+    assert unknown_post.get_json()["error"] == "Endpoint not found"
+
+    # Real HTTP method mismatches on existing endpoints must still return 405
+    assert client.get("/api/auth/login").status_code == 405
+    assert client.delete("/api/analytics/summary").status_code == 405
+
+    # Update endpoints must accept both PUT and PATCH consistently (preserving auth/validation)
+    assert client.put("/api/units/1", json={"status": "available"}, headers=hdr).status_code == 200
+    assert client.put("/api/shelters/1", json={"status": "open"}, headers=hdr).status_code == 200
+    assert client.put("/api/dispatches/1", json={"status": "en_route"}, headers=hdr).status_code == 200

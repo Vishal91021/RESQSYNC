@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS users (
     ),
     organization_id INTEGER REFERENCES organizations(id) ON DELETE SET NULL,
     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    token_version INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
 
@@ -247,3 +248,33 @@ CREATE TABLE IF NOT EXISTS login_lockouts (
     updated_at REAL NOT NULL,
     PRIMARY KEY (scope, identifier)
 );
+
+CREATE TABLE IF NOT EXISTS password_reset_otps (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    email TEXT NOT NULL,
+    otp_hash TEXT NOT NULL,
+    reset_token_hash TEXT,
+    expires_at REAL NOT NULL,
+    reset_token_expires_at REAL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    max_attempts INTEGER NOT NULL DEFAULT 5,
+    is_verified INTEGER NOT NULL DEFAULT 0 CHECK (is_verified IN (0, 1)),
+    is_used INTEGER NOT NULL DEFAULT 0 CHECK (is_used IN (0, 1)),
+    invalidated INTEGER NOT NULL DEFAULT 0 CHECK (invalidated IN (0, 1)),
+    created_at REAL NOT NULL,
+    used_at REAL
+);
+
+CREATE INDEX IF NOT EXISTS idx_pwd_reset_email_active
+    ON password_reset_otps(email, invalidated, is_used, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS otp_rate_limit_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    scope TEXT NOT NULL CHECK (scope IN ('otp_send_email', 'otp_send_ip', 'otp_verify_email', 'otp_verify_ip')),
+    identifier TEXT NOT NULL,
+    attempted_at REAL NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_otp_rate_lookup
+    ON otp_rate_limit_events(scope, identifier, attempted_at DESC);

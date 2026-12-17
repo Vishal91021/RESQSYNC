@@ -5,6 +5,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 from werkzeug.middleware.proxy_fix import ProxyFix
+from werkzeug.routing import BaseConverter
 from config import Config
 from src.db.connection import close_db, init_db
 from src.db.seed import seed_database
@@ -26,9 +27,18 @@ from src.routes.users import users_bp
 from src.utils.errors import ApiError
 
 
+class _NonApiPathConverter(BaseConverter):
+    """Match any frontend SPA path while excluding /api and /api/*."""
+
+    regex = r"(?!api(?:/|$)).*"
+    part_isolating = False
+
+
 def create_app(config_object=Config) -> Flask:
     app = Flask(__name__)
     app.config.from_object(config_object)
+    app.url_map.strict_slashes = False
+    app.url_map.converters["non_api_path"] = _NonApiPathConverter
 
     trusted_proxies = max(0, int(app.config.get("TRUSTED_PROXY_COUNT", 0)))
     if trusted_proxies > 0:
@@ -84,10 +94,8 @@ def create_app(config_object=Config) -> Flask:
         return response
 
     @app.get("/", defaults={"path": ""})
-    @app.get("/<path:path>")
+    @app.get("/<non_api_path:path>")
     def serve_frontend(path: str):
-        if path.startswith("api/") or path == "api":
-            return jsonify({"error": "Endpoint not found"}), 404
         if not frontend_dist.is_dir():
             return jsonify({"error": "Frontend build not found"}), 404
         candidate = (frontend_dist / path).resolve()

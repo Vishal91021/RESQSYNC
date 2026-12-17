@@ -146,6 +146,12 @@ export function LoginPage() {
           error={fieldErrors.password}
         />
 
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: -4 }}>
+          <Link to="/forgot-password" style={{ fontSize: 12.5, color: '#22d3ee', fontWeight: 500 }}>
+            Forgot Password?
+          </Link>
+        </div>
+
         <button
           type="submit"
           className="btn-electric"

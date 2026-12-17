@@ -49,9 +49,11 @@ def create_access_token(user_row) -> str:
     """Create a signed HS256 JWT for an authenticated user."""
     now = datetime.now(timezone.utc)
     exp = now + timedelta(hours=current_app.config["JWT_EXPIRATION_HOURS"])
+    token_version = int(user_row["token_version"]) if "token_version" in user_row.keys() else 1
     payload = {
         "sub": str(user_row["id"]),
         "jti": uuid.uuid4().hex,
+        "tv": token_version,
         "email": user_row["email"],
         "name": user_row["name"],
         "role": user_row["role"],
@@ -97,9 +99,15 @@ def load_current_user():
             return None
 
     user = db.execute(
-        "SELECT id, name, email, role, organization_id, is_active, created_at FROM users WHERE id = ? AND is_active = 1",
+        "SELECT id, name, email, role, organization_id, is_active, token_version, created_at FROM users WHERE id = ? AND is_active = 1",
         (user_id,),
     ).fetchone()
+    if user and payload.get("tv") is not None:
+        try:
+            if int(payload["tv"]) != int(user["token_version"]):
+                return None
+        except (TypeError, ValueError):
+            return None
     g.current_user = dict(user) if user else None
     return g.current_user
 

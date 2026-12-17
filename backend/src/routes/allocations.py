@@ -157,7 +157,7 @@ def create_allocation():
     return jsonify({"allocation": allocation_payload, "resource": resource_payload}), 201
 
 
-@allocations_bp.patch("/<int:allocation_id>")
+@allocations_bp.route("/<int:allocation_id>", methods=["PUT", "PATCH"])
 @role_required("admin", "dispatcher", "Coordinator", "Organization / Resource Manager")
 def update_allocation(allocation_id: int):
     db = get_db()
